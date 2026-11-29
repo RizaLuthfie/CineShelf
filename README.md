@@ -108,4 +108,3 @@ Data film disediakan oleh [The Movie Database (TMDB)](https://www.themoviedb.org
 ## Pembuat
 
 **Riza Luthfie Rusmana**<br>
-Informatika, Institut Teknologi Kalimantan
