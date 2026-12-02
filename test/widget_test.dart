@@ -171,6 +171,34 @@ void main() {
     expect(find.text('Home'), findsNothing);
   });
 
+  testWidgets('Ketuk ulang Beranda mengosongkan search', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const CineShelfApp());
+
+    await tester.enterText(find.byType(TextField), 'batman');
+    await tester.pump();
+    expect(find.text('batman'), findsOneWidget);
+
+    await tester.tap(find.text('Beranda'));
+    await tester.pump();
+
+    expect(find.text('batman'), findsNothing);
+    expect(find.text('Cari film...'), findsOneWidget);
+  });
+
+  testWidgets('Ketuk ulang Beranda saat search kosong tetap aman', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const CineShelfApp());
+
+    await tester.tap(find.text('Beranda'));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Cari film...'), findsOneWidget);
+  });
+
   testWidgets('Ikon info membuka halaman About dengan atribusi TMDB', (
     WidgetTester tester,
   ) async {

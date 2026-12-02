@@ -17,10 +17,10 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<HomeScreen> createState() => HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class HomeScreenState extends State<HomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final MovieService _movieService = MovieService();
@@ -102,6 +102,21 @@ class _HomeScreenState extends State<HomeScreen> {
     _category = category;
     _selectedGenreId = genreId;
     _loadFirstPage();
+  }
+
+  void handleTabReselected() {
+    if (_searchController.text.isNotEmpty) {
+      FocusScope.of(context).unfocus();
+      _searchController.clear();
+      return;
+    }
+    if (_scrollController.hasClients) {
+      _scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
   }
 
   void _retry() {

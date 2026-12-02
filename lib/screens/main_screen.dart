@@ -14,6 +14,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
+  final GlobalKey<HomeScreenState> _homeKey = GlobalKey<HomeScreenState>();
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +36,9 @@ class _MainScreenState extends State<MainScreen> {
           ),
         ],
       ),
-      body: _selectedIndex == 0 ? const HomeScreen() : const WatchlistScreen(),
+      body: _selectedIndex == 0
+          ? HomeScreen(key: _homeKey)
+          : const WatchlistScreen(),
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: kCard,
         type: BottomNavigationBarType.fixed,
@@ -43,6 +46,10 @@ class _MainScreenState extends State<MainScreen> {
         unselectedItemColor: Colors.white54,
         currentIndex: _selectedIndex,
         onTap: (index) {
+          if (index == 0 && _selectedIndex == 0) {
+            _homeKey.currentState?.handleTabReselected();
+            return;
+          }
           setState(() {
             _selectedIndex = index;
           });

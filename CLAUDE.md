@@ -66,6 +66,11 @@ widgets/ movie_card.dart, poster_image.dart, cast_card.dart
 - Halaman About dibuka dari ikon info_outline di AppBar MainScreen.
 - Label navigasi bawah: "Beranda" (ikon home) dan tab Daftar Tonton. Nama rute, file, dan kelas
   tetap home/HomeScreen.
+- Ketuk ulang tab Beranda (saat Beranda sudah aktif): MainScreen memanggil
+  handleTabReselected() lewat GlobalKey<HomeScreenState> (kelas state publik). Kalau search berisi
+  teks: unfocus lalu kosongkan search (alur sama dengan tombol X, kembali ke Populer). Kalau search
+  kosong: animateTo(0) 300 ms (hanya kalau hasClients), kategori/genre tetap, data tidak dimuat
+  ulang. Pindah tab tetap pakai ternary (Beranda dibuat ulang), bukan IndexedStack.
 - Detail pakai FutureBuilder (loading, error + tombol coba lagi, kosong, data).
 - Daftar Tonton pakai state lokal: _movies (List<Movie>), _isLoading, _hasError. Database dimuat
   sekali di initState (loading hanya saat itu atau "Coba lagi"). Centang = ganti film di _movies
