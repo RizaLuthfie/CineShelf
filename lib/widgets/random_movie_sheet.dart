@@ -4,8 +4,8 @@ import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../models/movie.dart';
 import 'error_view.dart';
-import 'poster_image.dart';
-import 'rating_row.dart';
+import 'random_movie_actions.dart';
+import 'random_movie_preview.dart';
 
 Future<int?> showRandomMovieSheet(
   BuildContext context,
@@ -84,24 +84,9 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
           children: [
             SizedBox(height: AppSizes.sheetBodyHeight, child: _buildBody()),
             const SizedBox(height: AppSizes.spacingXl),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: _isLoading ? null : _load,
-                    child: const Text('Acak Lagi'),
-                  ),
-                ),
-                const SizedBox(width: AppSizes.spacingL),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: _isLoading || _movie == null
-                        ? null
-                        : _openDetail,
-                    child: const Text('Lihat Detail'),
-                  ),
-                ),
-              ],
+            RandomMovieActions(
+              onShuffle: _isLoading ? null : _load,
+              onOpenDetail: _isLoading || _movie == null ? null : _openDetail,
             ),
           ],
         ),
@@ -116,47 +101,6 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
     if (_error.isNotEmpty) {
       return ErrorView(message: _error, onRetry: _load);
     }
-    final movie = _movie!;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        PosterImage(
-          url: movie.posterUrl,
-          width: AppSizes.sheetPosterWidth,
-          height: AppSizes.sheetPosterHeight,
-        ),
-        const SizedBox(width: AppSizes.spacingXl),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                movie.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: kTextPrimary,
-                  fontSize: AppSizes.fontSizeTitle,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: AppSizes.spacingXs),
-              Text(movie.yearLabel, style: const TextStyle(color: kTextMuted)),
-              const SizedBox(height: AppSizes.spacingM),
-              RatingRow(hasRating: movie.hasRating, label: movie.ratingLabel),
-              const SizedBox(height: AppSizes.spacingL),
-              Text(
-                movie.overview.trim().isEmpty
-                    ? 'Sinopsis belum tersedia.'
-                    : movie.overview,
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: kTextSecondary),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
+    return RandomMoviePreview(movie: _movie!);
   }
 }

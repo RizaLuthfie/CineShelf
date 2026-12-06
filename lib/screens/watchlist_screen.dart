@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../models/movie.dart';
 import '../routes/app_routes.dart';
 import '../services/watchlist_service.dart';
 import '../widgets/error_view.dart';
-import '../widgets/movie_card.dart';
+import '../widgets/watchlist_empty_view.dart';
+import '../widgets/watchlist_item.dart';
 
 class WatchlistScreen extends StatefulWidget {
   const WatchlistScreen({super.key});
@@ -136,64 +136,21 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
       return ErrorView(message: 'Gagal memuat daftar tonton', onRetry: _retry);
     }
     if (_movies.isEmpty) {
-      return const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.bookmark_border, color: kOrange, size: AppSizes.iconXxl),
-            SizedBox(height: AppSizes.spacingL),
-            Text(
-              'Daftar tontonmu masih kosong',
-              style: TextStyle(color: kTextMuted),
-            ),
-          ],
-        ),
-      );
+      return const WatchlistEmptyView();
     }
     return ListView.builder(
       padding: const EdgeInsets.symmetric(horizontal: AppSizes.spacingXl),
       itemCount: _movies.length,
       itemBuilder: (context, index) {
         final movie = _movies[index];
-        return Opacity(
+        return WatchlistItem(
           key: ValueKey(movie.id),
-          opacity: movie.watched ? AppSizes.watchedOpacity : 1,
-          child: MovieCard(
-            movie: movie,
-            onTap: () => _openDetail(movie),
-            trailing: _buildActions(movie),
-          ),
+          movie: movie,
+          onTap: () => _openDetail(movie),
+          onToggleWatched: () => _toggleWatched(movie),
+          onRemove: () => _removeFromWatchlist(movie),
         );
       },
-    );
-  }
-
-  Widget _buildActions(Movie movie) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IconButton(
-              icon: Icon(
-                movie.watched ? Icons.check_circle : Icons.check_circle_outline,
-                color: movie.watched ? kOrange : kTextMuted,
-              ),
-              onPressed: () => _toggleWatched(movie),
-            ),
-            IconButton(
-              icon: const Icon(Icons.delete_outline, color: kTextMuted),
-              onPressed: () => _removeFromWatchlist(movie),
-            ),
-          ],
-        ),
-        if (movie.watched)
-          const Text(
-            'Sudah ditonton',
-            style: TextStyle(color: kOrange, fontSize: AppSizes.fontSizeSmall),
-          ),
-      ],
     );
   }
 }

@@ -13,16 +13,43 @@ Istilah "Favorit" sudah diganti jadi "Daftar Tonton"; fungsinya tetap sama.
 6. Hapus dari daftar tonton (ikon sampah di Daftar Tonton, toggle di Detail)
 
 ## Struktur lib/
-constants/app_colors.dart (kNavy, kCard, kOrange)
+constants/app_colors.dart (kNavy, kCard, kOrange, kTextPrimary = putih, kTextSecondary = putih 70%,
+kTextMuted = putih 54%, kTextFaint = putih 38%, kTransparent)
+constants/app_sizes.dart (class AppSizes, static const double: spacingXxs..spacingXxxl, radiusS..radiusXl,
+fontSizeCaption..fontSizeDisplay, lineHeight, iconXs..iconXxl, loader, dan ukuran khusus seperti poster
+sheet, avatar pemeran, tinggi baris genre, rasio lebar poster, watchedOpacity)
 models/movie.dart (fromJson untuk API, toMap/fromMap untuk database), models/genre.dart (id, name, fromJson),
-models/cast_member.dart (name, character, profileUrl, fromJson)
+models/cast_member.dart (name, character, profileUrl, fromJson),
+models/movie_category.dart (enum MovieCategory)
 routes/app_routes.dart
 screens/ main_screen, home_screen, detail_screen, watchlist_screen, about_screen
 services/ movie_service.dart, watchlist_service.dart (singleton, sqflite)
-widgets/ movie_card.dart, poster_image.dart, cast_card.dart
+widgets/ (satu widget per file, semuanya StatelessWidget kecuali RandomMovieSheet):
+- umum: movie_card.dart, poster_image.dart, cast_card.dart, error_view.dart (ErrorView: ikon, pesan,
+  tombol "Coba lagi" + onRetry), rating_row.dart (RatingRow: hasRating, label, iconSize, singleLine),
+  section_title.dart (SectionTitle)
+- Home: movie_search_field.dart, random_movie_button.dart, category_chips.dart + category_chip.dart,
+  genre_chips.dart + genre_chip.dart, now_playing_note.dart, movie_list.dart (daftar + indikator muat lagi)
+- Film Acak: random_movie_sheet.dart (state + fungsi showRandomMovieSheet), random_movie_preview.dart,
+  random_movie_actions.dart (tombol Acak Lagi dan Lihat Detail)
+- Detail: detail_info.dart (poster, judul, tahun, rating, sutradara, genre), detail_synopsis.dart,
+  detail_cast_section.dart, watchlist_button.dart
+- Daftar Tonton: watchlist_item.dart (Opacity + MovieCard + aksi), watchlist_actions.dart,
+  watchlist_empty_view.dart
 
 ## Arsitektur
 - Layar tidak boleh memanggil http atau database langsung. Semua data lewat service.
+- Layar (screens/) hanya menyimpan state, controller, dan logika. Tampilan dipecah ke lib/widgets/,
+  satu widget per file. Widget di lib/widgets/ hanya menerima nilai dan callback lewat constructor,
+  tidak memanggil service.
+- Gaya AppBar (latar kNavy, foregroundColor kTextPrimary, elevation 0, scrolledUnderElevation 0,
+  surfaceTintColor kTransparent) diatur sekali di appBarTheme di main.dart. Tiap layar hanya menulis
+  judul dengan fontWeight bold (tidak dipindah ke titleTextStyle karena akan menghilangkan ukuran
+  font bawaan judul).
+- Angka logika jadi konstanta privat di atas file: home_screen.dart (_searchDebounce,
+  _scrollToTopDuration, _loadMoreThreshold, _randomPageCount), detail_screen.dart (_snackBarDuration).
+- Detail: Column luar di _buildContent pakai crossAxisAlignment stretch agar tiap widget bagian
+  mendapat lebar penuh (poster tetap di tengah).
 - MovieService punya 8 method: getPopularMovies({page = 1}), getTopRatedMovies({page = 1}),
   getNowPlayingMovies({page = 1}), getReleasedMovies({page = 1}), searchMovies(query, {page = 1}),
   getMovieDetail(id), getGenres(), getMoviesByGenre(genreId, {page = 1}). Semua mengembalikan
@@ -76,7 +103,7 @@ widgets/ movie_card.dart, poster_image.dart, cast_card.dart
   sekali di initState (loading hanya saat itu atau "Coba lagi"). Centang = ganti film di _movies
   (salinan dengan watched dibalik, lewat _withWatched) lalu setWatched; hapus = removeAt lalu
   remove. Gagal tulis = kembalikan perubahan lokal + SnackBar "Gagal memperbarui daftar tonton".
-  Kembali dari Detail = muat ulang diam-diam (tanpa indikator). Kartu pakai key ValueKey(movie.id)
+  Kembali dari Detail = muat ulang diam-diam (tanpa indikator). WatchlistItem pakai key ValueKey(movie.id)
   agar scroll dan gambar tidak ter-reset.
 - Home pakai state manual untuk scroll tak terbatas: _movies, _page, _isLoading, _isLoadingMore,
   _hasMore, _hasError, _query, dan _requestId (hasil request lama diabaikan). ScrollController
@@ -100,7 +127,7 @@ widgets/ movie_card.dart, poster_image.dart, cast_card.dart
   (setelah debounce). Setelah teks dikosongkan atau tombol X ditekan, daftar kembali ke Populer
   dan chip Populer aktif.
   "Coba lagi" memuat ulang sumber aktif.
-- Film Acak di Home: tombol InkWell 48x48 berisi Column (ikon Icons.casino_outlined + teks "Acak"
+- Film Acak di Home: tombol (RandomMovieButton) InkWell 48x48 berisi Column (ikon Icons.casino_outlined + teks "Acak"
   fontSize 11 white70), tooltip dan Semantics label "Film acak", di kanan search bar dalam satu Row (HomeScreen tidak punya Scaffold sendiri, jadi bukan FAB; tidak menutupi daftar
   atau bottom nav). Tekan = buka bottom sheet pratinjau lewat showRandomMovieSheet
   (widgets/random_movie_sheet.dart: showModalBottomSheet isScrollControlled, latar kCard, sudut atas
@@ -144,6 +171,11 @@ widgets/ movie_card.dart, poster_image.dart, cast_card.dart
 ## Gaya kode
 - Tanpa komentar. Kode bersih dan sederhana karena akan dijelaskan ke dosen.
 - Pakai widget dasar (Row, Column, Expanded, ListView.builder), hindari trik rumit.
+- Tidak boleh ada angka ukuran (padding, SizedBox, radius, fontSize, ukuran ikon) atau Colors.xxx
+  langsung di kode UI. Pakai AppSizes (constants/app_sizes.dart) dan konstanta di
+  constants/app_colors.dart; kalau nilainya belum ada, tambahkan di sana dengan nama sesuai fungsinya.
+  Pengecualian: 0 (tanpa padding/elevation, posisi scroll atas), opacity 1, EdgeInsets.zero, maxLines.
+- Satu widget per file. Jangan menulis method _buildXxx panjang di layar; jadikan widget di lib/widgets/.
 - Setelah mengubah kode, jelaskan singkat apa yang berubah dan kenapa.
 
 ## Keamanan
