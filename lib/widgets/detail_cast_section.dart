@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 import '../models/cast_member.dart';
 import 'cast_card.dart';
 import 'section_title.dart';
@@ -15,7 +16,7 @@ class DetailCastSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionTitle(text: 'Pemeran'),
+        const SectionTitle(text: AppStrings.castTitle),
         const SizedBox(height: AppSizes.spacingM),
         SizedBox(
           height: AppSizes.castListHeight,

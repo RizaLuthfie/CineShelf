@@ -31,7 +31,7 @@ class CastCard extends StatelessWidget {
           const SizedBox(height: AppSizes.spacingS),
           Text(
             member.name,
-            maxLines: 2,
+            maxLines: AppSizes.castTextMaxLines,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: const TextStyle(
@@ -41,7 +41,7 @@ class CastCard extends StatelessWidget {
           ),
           Text(
             member.character,
-            maxLines: 2,
+            maxLines: AppSizes.castTextMaxLines,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: const TextStyle(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 import '../models/movie.dart';
 import 'error_view.dart';
 import 'random_movie_actions.dart';
@@ -57,7 +58,7 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
         _movie = movie;
         _isLoading = false;
         if (movie == null) {
-          _error = 'Film acak tidak ditemukan';
+          _error = AppStrings.randomMovieEmpty;
         }
       });
     } catch (e) {
@@ -65,7 +66,7 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
       setState(() {
         _movie = null;
         _isLoading = false;
-        _error = 'Gagal memuat film acak';
+        _error = AppStrings.randomMovieFailed;
       });
     }
   }

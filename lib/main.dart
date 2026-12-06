@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'constants/app_strings.dart';
 import 'constants/app_colors.dart';
 import 'routes/app_routes.dart';
 import 'screens/about_screen.dart';
@@ -16,7 +17,7 @@ class CineShelfApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'CineShelf',
+      title: AppStrings.appName,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,

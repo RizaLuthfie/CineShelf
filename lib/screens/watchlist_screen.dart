@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 import '../models/movie.dart';
 import '../routes/app_routes.dart';
 import '../services/watchlist_service.dart';
@@ -88,7 +89,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
           _movies[currentIndex] = movie;
         }
       });
-      _showMessage('Gagal memperbarui daftar tonton');
+      _showMessage(AppStrings.watchlistUpdateFailed);
     }
   }
 
@@ -101,14 +102,14 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     try {
       await _watchlistService.remove(movie.id);
       if (!mounted) return;
-      _showMessage('${movie.title} dihapus dari daftar tonton');
+      _showMessage(AppStrings.removedFromWatchlist(movie.title));
     } catch (_) {
       if (!mounted) return;
       setState(() {
         final position = index > _movies.length ? _movies.length : index;
         _movies.insert(position, movie);
       });
-      _showMessage('Gagal memperbarui daftar tonton');
+      _showMessage(AppStrings.watchlistUpdateFailed);
     }
   }
 
@@ -123,7 +124,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
       });
     } catch (_) {
       if (!mounted) return;
-      _showMessage('Gagal memperbarui daftar tonton');
+      _showMessage(AppStrings.watchlistUpdateFailed);
     }
   }
 
@@ -133,7 +134,10 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
       return const Center(child: CircularProgressIndicator());
     }
     if (_hasError) {
-      return ErrorView(message: 'Gagal memuat daftar tonton', onRetry: _retry);
+      return ErrorView(
+        message: AppStrings.watchlistLoadFailed,
+        onRetry: _retry,
+      );
     }
     if (_movies.isEmpty) {
       return const WatchlistEmptyView();

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
+import '../constants/app_strings.dart';
 import '../routes/app_routes.dart';
 import 'home_screen.dart';
 import 'watchlist_screen.dart';
@@ -19,10 +20,9 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kNavy,
       appBar: AppBar(
         title: const Text(
-          'CineShelf',
+          AppStrings.appName,
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         actions: [
@@ -51,10 +51,13 @@ class _MainScreenState extends State<MainScreen> {
           });
         },
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Beranda'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: AppStrings.tabHome,
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.bookmark),
-            label: 'Daftar Tonton',
+            label: AppStrings.tabWatchlist,
           ),
         ],
       ),

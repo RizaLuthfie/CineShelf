@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 
 class MovieSearchField extends StatelessWidget {
   final TextEditingController controller;
@@ -14,7 +15,7 @@ class MovieSearchField extends StatelessWidget {
       controller: controller,
       style: const TextStyle(color: kTextPrimary),
       decoration: InputDecoration(
-        hintText: 'Cari film...',
+        hintText: AppStrings.searchHint,
         hintStyle: const TextStyle(color: kTextMuted),
         prefixIcon: const Icon(Icons.search, color: kOrange),
         suffixIcon: controller.text.isEmpty

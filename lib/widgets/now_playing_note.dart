@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 
 class NowPlayingNote extends StatelessWidget {
   const NowPlayingNote({super.key});
@@ -21,8 +22,8 @@ class NowPlayingNote extends StatelessWidget {
           SizedBox(width: AppSizes.spacingS),
           Expanded(
             child: Text(
-              'Data TMDB (Indonesia), bisa beda dengan jadwal bioskop',
-              maxLines: 1,
+              AppStrings.nowPlayingNote,
+              maxLines: AppSizes.singleLineMaxLines,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: kTextFaint,

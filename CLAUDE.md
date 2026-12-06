@@ -15,7 +15,12 @@ Istilah "Favorit" sudah diganti jadi "Daftar Tonton"; fungsinya tetap sama.
 ## Struktur lib/
 constants/app_colors.dart (kNavy, kCard, kOrange, kTextPrimary = putih, kTextSecondary = putih 70%,
 kTextMuted = putih 54%, kTextFaint = putih 38%, kTransparent)
-constants/app_sizes.dart (class AppSizes, static const double: spacingXxs..spacingXxxl, radiusS..radiusXl,
+constants/app_strings.dart (class AppStrings: static const String untuk semua teks UI, termasuk "TBA"
+dan "Belum dinilai" yang dipakai models/movie.dart; teks dengan nilai dinamis lewat method static
+ratingOutOfTen(rating), director(name), removedFromWatchlist(title))
+constants/app_assets.dart (class AppAssets: logo, tmdbLogo)
+constants/app_sizes.dart (class AppSizes; juga static const int untuk maxLines: singleLineMaxLines,
+titleMaxLines, castTextMaxLines, overviewMaxLines; static const double: spacingXxs..spacingXxxl, radiusS..radiusXl,
 fontSizeCaption..fontSizeDisplay, lineHeight, iconXs..iconXxl, loader, dan ukuran khusus seperti poster
 sheet, avatar pemeran, tinggi baris genre, rasio lebar poster, watchedOpacity)
 models/movie.dart (fromJson untuk API, toMap/fromMap untuk database), models/genre.dart (id, name, fromJson),
@@ -36,12 +41,16 @@ widgets/ (satu widget per file, semuanya StatelessWidget kecuali RandomMovieShee
   detail_cast_section.dart, watchlist_button.dart
 - Daftar Tonton: watchlist_item.dart (Opacity + MovieCard + aksi), watchlist_actions.dart,
   watchlist_empty_view.dart
+- About: about_header.dart (logo, nama aplikasi, versi), about_description.dart (deskripsi + pembuat),
+  tmdb_attribution_card.dart (logo TMDB + teks atribusi); about_screen.dart hanya menyusunnya
 
 ## Arsitektur
 - Layar tidak boleh memanggil http atau database langsung. Semua data lewat service.
 - Layar (screens/) hanya menyimpan state, controller, dan logika. Tampilan dipecah ke lib/widgets/,
   satu widget per file. Widget di lib/widgets/ hanya menerima nilai dan callback lewat constructor,
   tidak memanggil service.
+- Latar layar diatur sekali lewat scaffoldBackgroundColor (kNavy) di tema main.dart; Scaffold di layar
+  tidak menulis backgroundColor lagi.
 - Gaya AppBar (latar kNavy, foregroundColor kTextPrimary, elevation 0, scrolledUnderElevation 0,
   surfaceTintColor kTransparent) diatur sekali di appBarTheme di main.dart. Tiap layar hanya menulis
   judul dengan fontWeight bold (tidak dipindah ke titleTextStyle karena akan menghilangkan ukuran
@@ -174,7 +183,11 @@ widgets/ (satu widget per file, semuanya StatelessWidget kecuali RandomMovieShee
 - Tidak boleh ada angka ukuran (padding, SizedBox, radius, fontSize, ukuran ikon) atau Colors.xxx
   langsung di kode UI. Pakai AppSizes (constants/app_sizes.dart) dan konstanta di
   constants/app_colors.dart; kalau nilainya belum ada, tambahkan di sana dengan nama sesuai fungsinya.
-  Pengecualian: 0 (tanpa padding/elevation, posisi scroll atas), opacity 1, EdgeInsets.zero, maxLines.
+  Pengecualian: 0 (tanpa padding/elevation, posisi scroll atas), opacity 1, EdgeInsets.zero.
+  maxLines juga lewat AppSizes.
+- Teks UI tidak boleh ditulis langsung: pakai AppStrings (constants/app_strings.dart), satu konstanta
+  untuk teks yang berulang. Path asset lewat AppAssets (constants/app_assets.dart). String kosong ''
+  untuk logika (query, error) tetap boleh langsung.
 - Satu widget per file. Jangan menulis method _buildXxx panjang di layar; jadikan widget di lib/widgets/.
 - Setelah mengubah kode, jelaskan singkat apa yang berubah dan kenapa.
 

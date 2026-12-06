@@ -1,3 +1,4 @@
+import '../constants/app_strings.dart';
 import 'cast_member.dart';
 
 class Movie {
@@ -27,11 +28,11 @@ class Movie {
     this.cast = const [],
   });
 
-  String get yearLabel => year == 0 ? 'TBA' : '$year';
+  String get yearLabel => year == 0 ? AppStrings.yearUnknown : '$year';
 
   bool get hasRating => rating > 0;
 
-  String get ratingLabel => hasRating ? '$rating' : 'Belum dinilai';
+  String get ratingLabel => hasRating ? '$rating' : AppStrings.ratingEmpty;
 
   factory Movie.fromJson(Map<String, dynamic> json) {
     final String releaseDate = json['release_date'] ?? '';

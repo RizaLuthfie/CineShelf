@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 
 class WatchlistActions extends StatelessWidget {
   final bool watched;
@@ -38,7 +39,7 @@ class WatchlistActions extends StatelessWidget {
         ),
         if (watched)
           const Text(
-            'Sudah ditonton',
+            AppStrings.watched,
             style: TextStyle(color: kOrange, fontSize: AppSizes.fontSizeSmall),
           ),
       ],

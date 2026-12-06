@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 import '../models/movie.dart';
 import 'poster_image.dart';
 import 'rating_row.dart';
@@ -28,7 +29,7 @@ class RandomMoviePreview extends StatelessWidget {
             children: [
               Text(
                 movie.title,
-                maxLines: 2,
+                maxLines: AppSizes.titleMaxLines,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: kTextPrimary,
@@ -43,9 +44,9 @@ class RandomMoviePreview extends StatelessWidget {
               const SizedBox(height: AppSizes.spacingL),
               Text(
                 movie.overview.trim().isEmpty
-                    ? 'Sinopsis belum tersedia.'
+                    ? AppStrings.synopsisEmpty
                     : movie.overview,
-                maxLines: 4,
+                maxLines: AppSizes.overviewMaxLines,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: kTextSecondary),
               ),

@@ -33,7 +33,7 @@ class RatingRow extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              maxLines: 1,
+              maxLines: AppSizes.singleLineMaxLines,
               overflow: TextOverflow.ellipsis,
               style: style,
             ),

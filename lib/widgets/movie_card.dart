@@ -49,7 +49,7 @@ class MovieCard extends StatelessWidget {
                   children: [
                     Text(
                       movie.title,
-                      maxLines: 2,
+                      maxLines: AppSizes.titleMaxLines,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: kTextPrimary,

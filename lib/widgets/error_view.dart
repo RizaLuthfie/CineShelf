@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 
 class ErrorView extends StatelessWidget {
   final String message;
@@ -23,7 +24,10 @@ class ErrorView extends StatelessWidget {
           const SizedBox(height: AppSizes.spacingM),
           Text(message, style: const TextStyle(color: kTextMuted)),
           const SizedBox(height: AppSizes.spacingL),
-          ElevatedButton(onPressed: onRetry, child: const Text('Coba lagi')),
+          ElevatedButton(
+            onPressed: onRetry,
+            child: const Text(AppStrings.retry),
+          ),
         ],
       ),
     );

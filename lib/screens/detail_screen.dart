@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 import '../models/movie.dart';
 import '../services/movie_service.dart';
 import '../services/watchlist_service.dart';
@@ -84,8 +84,8 @@ class _DetailScreenState extends State<DetailScreen> {
         SnackBar(
           content: Text(
             _isInWatchlist
-                ? 'Ditambahkan ke daftar tonton'
-                : 'Dihapus dari daftar tonton',
+                ? AppStrings.watchlistAdded
+                : AppStrings.watchlistRemoved,
           ),
           duration: _snackBarDuration,
         ),
@@ -98,7 +98,7 @@ class _DetailScreenState extends State<DetailScreen> {
 
   void _showError() {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Gagal memperbarui daftar tonton')),
+      const SnackBar(content: Text(AppStrings.watchlistUpdateFailed)),
     );
   }
 
@@ -111,10 +111,9 @@ class _DetailScreenState extends State<DetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kNavy,
       appBar: AppBar(
         title: const Text(
-          'Detail Film',
+          AppStrings.detailTitle,
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
@@ -157,6 +156,6 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   Widget _buildError() {
-    return ErrorView(message: 'Gagal memuat detail film', onRetry: _retry);
+    return ErrorView(message: AppStrings.detailLoadFailed, onRetry: _retry);
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 
 class RandomMovieActions extends StatelessWidget {
   final VoidCallback? onShuffle;
@@ -19,14 +20,14 @@ class RandomMovieActions extends StatelessWidget {
         Expanded(
           child: OutlinedButton(
             onPressed: onShuffle,
-            child: const Text('Acak Lagi'),
+            child: const Text(AppStrings.randomMovieAgain),
           ),
         ),
         const SizedBox(width: AppSizes.spacingL),
         Expanded(
           child: ElevatedButton(
             onPressed: onOpenDetail,
-            child: const Text('Lihat Detail'),
+            child: const Text(AppStrings.viewDetail),
           ),
         ),
       ],

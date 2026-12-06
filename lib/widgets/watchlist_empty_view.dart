@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 
 class WatchlistEmptyView extends StatelessWidget {
   const WatchlistEmptyView({super.key});
@@ -14,10 +15,7 @@ class WatchlistEmptyView extends StatelessWidget {
         children: [
           Icon(Icons.bookmark_border, color: kOrange, size: AppSizes.iconXxl),
           SizedBox(height: AppSizes.spacingL),
-          Text(
-            'Daftar tontonmu masih kosong',
-            style: TextStyle(color: kTextMuted),
-          ),
+          Text(AppStrings.watchlistEmpty, style: TextStyle(color: kTextMuted)),
         ],
       ),
     );

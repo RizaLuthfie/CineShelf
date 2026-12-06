@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 import '../models/movie.dart';
 import 'poster_image.dart';
 import 'rating_row.dart';
@@ -41,7 +42,7 @@ class DetailInfo extends StatelessWidget {
         RatingRow(
           hasRating: movie.hasRating,
           label: movie.hasRating
-              ? '${movie.ratingLabel} / 10'
+              ? AppStrings.ratingOutOfTen(movie.ratingLabel)
               : movie.ratingLabel,
           iconSize: AppSizes.iconM,
           singleLine: false,
@@ -49,7 +50,7 @@ class DetailInfo extends StatelessWidget {
         if (movie.director.isNotEmpty) ...[
           const SizedBox(height: AppSizes.spacingM),
           Text(
-            'Sutradara: ${movie.director}',
+            AppStrings.director(movie.director),
             style: const TextStyle(color: kTextSecondary),
           ),
         ],

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 import '../models/genre.dart';
 import '../models/movie.dart';
 import '../models/movie_category.dart';
@@ -234,7 +235,7 @@ class HomeScreenState extends State<HomeScreen> {
       setState(() {
         _isLoadingMore = false;
       });
-      _showMessage('Gagal memuat film berikutnya');
+      _showMessage(AppStrings.loadMoreFailed);
     }
   }
 
@@ -318,12 +319,12 @@ class HomeScreenState extends State<HomeScreen> {
       return const Center(child: CircularProgressIndicator());
     }
     if (_hasError) {
-      return ErrorView(message: 'Gagal memuat data', onRetry: _retry);
+      return ErrorView(message: AppStrings.loadFailed, onRetry: _retry);
     }
     if (_movies.isEmpty) {
       return const Center(
         child: Text(
-          'Film tidak ditemukan',
+          AppStrings.moviesEmpty,
           style: TextStyle(color: kTextMuted),
         ),
       );

@@ -51,4 +51,9 @@ class AppSizes {
   static const double tmdbLogoWidth = 160;
 
   static const double watchedOpacity = 0.6;
+
+  static const int singleLineMaxLines = 1;
+  static const int titleMaxLines = 2;
+  static const int castTextMaxLines = 2;
+  static const int overviewMaxLines = 4;
 }

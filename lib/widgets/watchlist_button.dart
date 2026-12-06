@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
 
 class WatchlistButton extends StatelessWidget {
   final bool isInWatchlist;
@@ -22,8 +23,8 @@ class WatchlistButton extends StatelessWidget {
         icon: Icon(isInWatchlist ? Icons.bookmark : Icons.bookmark_border),
         label: Text(
           isInWatchlist
-              ? 'Hapus dari Daftar Tonton'
-              : 'Tambah ke Daftar Tonton',
+              ? AppStrings.removeFromWatchlist
+              : AppStrings.addToWatchlist,
         ),
         style: ElevatedButton.styleFrom(
           backgroundColor: isInWatchlist ? kCard : kOrange,
