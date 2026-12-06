@@ -6,7 +6,9 @@ import '../models/movie.dart';
 import '../services/movie_service.dart';
 import '../services/watchlist_service.dart';
 import '../widgets/cast_card.dart';
+import '../widgets/error_view.dart';
 import '../widgets/poster_image.dart';
+import '../widgets/rating_row.dart';
 
 const Duration _snackBarDuration = Duration(seconds: 1);
 
@@ -158,23 +160,13 @@ class _DetailScreenState extends State<DetailScreen> {
           const SizedBox(height: AppSizes.spacingXs),
           Text(movie.yearLabel, style: const TextStyle(color: kTextMuted)),
           const SizedBox(height: AppSizes.spacingM),
-          Row(
-            children: [
-              Icon(
-                movie.hasRating ? Icons.star : Icons.star_border,
-                color: movie.hasRating ? kOrange : kTextFaint,
-                size: AppSizes.iconM,
-              ),
-              const SizedBox(width: AppSizes.spacingXs),
-              Text(
-                movie.hasRating
-                    ? '${movie.ratingLabel} / 10'
-                    : movie.ratingLabel,
-                style: TextStyle(
-                  color: movie.hasRating ? kTextPrimary : kTextMuted,
-                ),
-              ),
-            ],
+          RatingRow(
+            hasRating: movie.hasRating,
+            label: movie.hasRating
+                ? '${movie.ratingLabel} / 10'
+                : movie.ratingLabel,
+            iconSize: AppSizes.iconM,
+            singleLine: false,
           ),
           if (movie.director.isNotEmpty) ...[
             const SizedBox(height: AppSizes.spacingM),
@@ -271,24 +263,6 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   Widget _buildError() {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.error_outline,
-            color: kOrange,
-            size: AppSizes.iconXl,
-          ),
-          const SizedBox(height: AppSizes.spacingM),
-          const Text(
-            'Gagal memuat detail film',
-            style: TextStyle(color: kTextMuted),
-          ),
-          const SizedBox(height: AppSizes.spacingL),
-          ElevatedButton(onPressed: _retry, child: const Text('Coba lagi')),
-        ],
-      ),
-    );
+    return ErrorView(message: 'Gagal memuat detail film', onRetry: _retry);
   }
 }

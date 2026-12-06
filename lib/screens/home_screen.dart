@@ -9,6 +9,7 @@ import '../models/genre.dart';
 import '../models/movie.dart';
 import '../routes/app_routes.dart';
 import '../services/movie_service.dart';
+import '../widgets/error_view.dart';
 import '../widgets/movie_card.dart';
 import '../widgets/random_movie_sheet.dart';
 
@@ -517,21 +518,6 @@ class HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildError() {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.error_outline,
-            color: kOrange,
-            size: AppSizes.iconXl,
-          ),
-          const SizedBox(height: AppSizes.spacingM),
-          const Text('Gagal memuat data', style: TextStyle(color: kTextMuted)),
-          const SizedBox(height: AppSizes.spacingL),
-          ElevatedButton(onPressed: _retry, child: const Text('Coba lagi')),
-        ],
-      ),
-    );
+    return ErrorView(message: 'Gagal memuat data', onRetry: _retry);
   }
 }

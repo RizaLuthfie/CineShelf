@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../models/movie.dart';
+import 'error_view.dart';
 import 'poster_image.dart';
+import 'rating_row.dart';
 
 Future<int?> showRandomMovieSheet(
   BuildContext context,
@@ -112,22 +114,7 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
       return const Center(child: CircularProgressIndicator());
     }
     if (_error.isNotEmpty) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.error_outline,
-              color: kOrange,
-              size: AppSizes.iconXl,
-            ),
-            const SizedBox(height: AppSizes.spacingM),
-            Text(_error, style: const TextStyle(color: kTextMuted)),
-            const SizedBox(height: AppSizes.spacingL),
-            ElevatedButton(onPressed: _load, child: const Text('Coba lagi')),
-          ],
-        ),
-      );
+      return ErrorView(message: _error, onRetry: _load);
     }
     final movie = _movie!;
     return Row(
@@ -156,26 +143,7 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
               const SizedBox(height: AppSizes.spacingXs),
               Text(movie.yearLabel, style: const TextStyle(color: kTextMuted)),
               const SizedBox(height: AppSizes.spacingM),
-              Row(
-                children: [
-                  Icon(
-                    movie.hasRating ? Icons.star : Icons.star_border,
-                    color: movie.hasRating ? kOrange : kTextFaint,
-                    size: AppSizes.iconS,
-                  ),
-                  const SizedBox(width: AppSizes.spacingXs),
-                  Flexible(
-                    child: Text(
-                      movie.ratingLabel,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: movie.hasRating ? kTextPrimary : kTextMuted,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              RatingRow(hasRating: movie.hasRating, label: movie.ratingLabel),
               const SizedBox(height: AppSizes.spacingL),
               Text(
                 movie.overview.trim().isEmpty

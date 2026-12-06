@@ -4,6 +4,7 @@ import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../models/movie.dart';
 import 'poster_image.dart';
+import 'rating_row.dart';
 
 class MovieCard extends StatelessWidget {
   final Movie movie;
@@ -62,27 +63,9 @@ class MovieCard extends StatelessWidget {
                       style: const TextStyle(color: kTextMuted),
                     ),
                     const SizedBox(height: AppSizes.spacingM),
-                    Row(
-                      children: [
-                        Icon(
-                          movie.hasRating ? Icons.star : Icons.star_border,
-                          color: movie.hasRating ? kOrange : kTextFaint,
-                          size: AppSizes.iconS,
-                        ),
-                        const SizedBox(width: AppSizes.spacingXs),
-                        Flexible(
-                          child: Text(
-                            movie.ratingLabel,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: movie.hasRating
-                                  ? kTextPrimary
-                                  : kTextMuted,
-                            ),
-                          ),
-                        ),
-                      ],
+                    RatingRow(
+                      hasRating: movie.hasRating,
+                      label: movie.ratingLabel,
                     ),
                   ],
                 ),

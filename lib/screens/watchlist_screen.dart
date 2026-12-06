@@ -5,6 +5,7 @@ import '../constants/app_sizes.dart';
 import '../models/movie.dart';
 import '../routes/app_routes.dart';
 import '../services/watchlist_service.dart';
+import '../widgets/error_view.dart';
 import '../widgets/movie_card.dart';
 
 class WatchlistScreen extends StatefulWidget {
@@ -132,25 +133,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
       return const Center(child: CircularProgressIndicator());
     }
     if (_hasError) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.error_outline,
-              color: kOrange,
-              size: AppSizes.iconXl,
-            ),
-            const SizedBox(height: AppSizes.spacingM),
-            const Text(
-              'Gagal memuat daftar tonton',
-              style: TextStyle(color: kTextMuted),
-            ),
-            const SizedBox(height: AppSizes.spacingL),
-            ElevatedButton(onPressed: _retry, child: const Text('Coba lagi')),
-          ],
-        ),
-      );
+      return ErrorView(message: 'Gagal memuat daftar tonton', onRetry: _retry);
     }
     if (_movies.isEmpty) {
       return const Center(
