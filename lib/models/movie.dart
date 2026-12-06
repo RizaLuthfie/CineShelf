@@ -1,8 +1,9 @@
 import '../constants/app_strings.dart';
+import '../constants/app_urls.dart';
 import 'cast_member.dart';
 
 class Movie {
-  static const String imageBaseUrl = 'https://image.tmdb.org/t/p/w500';
+  static const int maxCastCount = 10;
 
   final int id;
   final String title;
@@ -55,7 +56,9 @@ class Movie {
           ? int.tryParse(releaseDate.substring(0, 4)) ?? 0
           : 0,
       rating: double.parse(voteAverage.toStringAsFixed(1)),
-      posterUrl: posterPath == null ? '' : '$imageBaseUrl$posterPath',
+      posterUrl: posterPath == null
+          ? ''
+          : '${AppUrls.posterBaseUrl}$posterPath',
       overview: json['overview'] ?? '',
       genres: genreList.map((genre) => genre['name'] as String).toList(),
       director: crewList
@@ -63,7 +66,7 @@ class Movie {
           .map((person) => person['name'] as String)
           .join(', '),
       cast: castList
-          .take(10)
+          .take(maxCastCount)
           .map((person) => CastMember.fromJson(person))
           .toList(),
     );

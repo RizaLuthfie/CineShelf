@@ -1,6 +1,6 @@
-class CastMember {
-  static const String imageBaseUrl = 'https://image.tmdb.org/t/p/w185';
+import '../constants/app_urls.dart';
 
+class CastMember {
   final String name;
   final String character;
   final String profileUrl;
@@ -17,7 +17,9 @@ class CastMember {
     return CastMember(
       name: json['name'] ?? '',
       character: json['character'] ?? '',
-      profileUrl: profilePath == null ? '' : '$imageBaseUrl$profilePath',
+      profileUrl: profilePath == null
+          ? ''
+          : '${AppUrls.profileBaseUrl}$profilePath',
     );
   }
 }

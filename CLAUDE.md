@@ -19,6 +19,8 @@ constants/app_strings.dart (class AppStrings: static const String untuk semua te
 dan "Belum dinilai" yang dipakai models/movie.dart; teks dengan nilai dinamis lewat method static
 ratingOutOfTen(rating), director(name), removedFromWatchlist(title))
 constants/app_assets.dart (class AppAssets: logo, tmdbLogo)
+constants/app_urls.dart (class AppUrls: posterBaseUrl = URL dasar poster TMDB w500, dipakai
+models/movie.dart; profileBaseUrl = URL dasar foto pemeran w185, dipakai models/cast_member.dart)
 constants/app_sizes.dart (class AppSizes; juga static const int untuk maxLines: singleLineMaxLines,
 titleMaxLines, castTextMaxLines, overviewMaxLines; static const double: spacingXxs..spacingXxxl, radiusS..radiusXl,
 fontSizeCaption..fontSizeDisplay, lineHeight, iconXs..iconXxl, loader, dan ukuran khusus seperti poster
@@ -86,7 +88,7 @@ widgets/ (satu widget per file, semuanya StatelessWidget kecuali RandomMovieShee
   Detail menambah " / 10" hanya kalau hasRating.
 - Movie punya director (String, default '') dan cast (List<CastMember>, default const []).
   fromJson membaca credits kalau ada: director = crew dengan job 'Director' (digabung koma),
-  cast = 10 pertama dari credits.cast. toMap/fromMap tidak menyimpan director dan cast.
+  cast = 10 pertama dari credits.cast (batasnya konstanta Movie.maxCastCount). toMap/fromMap tidak menyimpan director dan cast.
 - Detail menampilkan "Sutradara: ..." di bawah rating (kalau tidak kosong) dan bagian "Pemeran"
   setelah sinopsis (ListView horizontal tinggi 175, item CastCard lebar 90; disembunyikan kalau
   cast kosong). Foto profil w185, placeholder ikon person. Nama karakter maksimal 2 baris
@@ -156,7 +158,7 @@ widgets/ (satu widget per file, semuanya StatelessWidget kecuali RandomMovieShee
 ## Data
 - Film dari TMDB (http): base URL https://api.themoviedb.org/3, header Authorization: Bearer <token>.
   Endpoint /movie/popular, /search/movie?query=..., /movie/{id}, /genre/movie/list,
-  /discover/movie?with_genres=..., /movie/top_rated (Sedang Tayang dan Film Acak juga lewat /discover/movie, lihat di atas). Poster: https://image.tmdb.org/t/p/w500.
+  /discover/movie?with_genres=..., /movie/top_rated (Sedang Tayang dan Film Acak juga lewat /discover/movie, lihat di atas). Poster: https://image.tmdb.org/t/p/w500 (AppUrls.posterBaseUrl).
 - Daftar tonton disimpan di sqflite (package sqflite + path), file cineshelf.db, versi 1.
   Database dibuka lazy di WatchlistService, bukan di main.
 - Tabel watchlist: id INTEGER PRIMARY KEY (id TMDB), title TEXT, year INTEGER, rating REAL,
