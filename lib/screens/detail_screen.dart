@@ -5,10 +5,11 @@ import '../constants/app_sizes.dart';
 import '../models/movie.dart';
 import '../services/movie_service.dart';
 import '../services/watchlist_service.dart';
-import '../widgets/cast_card.dart';
+import '../widgets/detail_cast_section.dart';
+import '../widgets/detail_info.dart';
+import '../widgets/detail_synopsis.dart';
 import '../widgets/error_view.dart';
-import '../widgets/poster_image.dart';
-import '../widgets/rating_row.dart';
+import '../widgets/watchlist_button.dart';
 
 const Duration _snackBarDuration = Duration(seconds: 1);
 
@@ -133,129 +134,22 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   Widget _buildContent(Movie movie) {
-    final double posterWidth =
-        MediaQuery.of(context).size.width * AppSizes.detailPosterWidthRatio;
-
     return SingleChildScrollView(
       padding: const EdgeInsets.all(AppSizes.spacingXl),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: PosterImage(
-              url: movie.posterUrl,
-              width: posterWidth,
-              height: posterWidth * AppSizes.posterHeightRatio,
-            ),
-          ),
+          DetailInfo(movie: movie),
           const SizedBox(height: AppSizes.spacingXl),
-          Text(
-            movie.title,
-            style: const TextStyle(
-              color: kTextPrimary,
-              fontSize: AppSizes.fontSizeHeadline,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: AppSizes.spacingXs),
-          Text(movie.yearLabel, style: const TextStyle(color: kTextMuted)),
-          const SizedBox(height: AppSizes.spacingM),
-          RatingRow(
-            hasRating: movie.hasRating,
-            label: movie.hasRating
-                ? '${movie.ratingLabel} / 10'
-                : movie.ratingLabel,
-            iconSize: AppSizes.iconM,
-            singleLine: false,
-          ),
-          if (movie.director.isNotEmpty) ...[
-            const SizedBox(height: AppSizes.spacingM),
-            Text(
-              'Sutradara: ${movie.director}',
-              style: const TextStyle(color: kTextSecondary),
-            ),
-          ],
-          const SizedBox(height: AppSizes.spacingL),
-          Wrap(
-            spacing: AppSizes.spacingM,
-            runSpacing: AppSizes.spacingXs,
-            children: movie.genres
-                .map(
-                  (genre) => Chip(
-                    label: Text(genre),
-                    backgroundColor: kCard,
-                    side: const BorderSide(color: kOrange),
-                    labelStyle: const TextStyle(color: kTextPrimary),
-                  ),
-                )
-                .toList(),
-          ),
-          const SizedBox(height: AppSizes.spacingXl),
-          const Text(
-            'Sinopsis',
-            style: TextStyle(
-              color: kTextPrimary,
-              fontSize: AppSizes.fontSizeSubtitle,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: AppSizes.spacingS),
-          Text(
-            movie.overview.trim().isEmpty
-                ? 'Sinopsis belum tersedia.'
-                : movie.overview,
-            style: const TextStyle(
-              color: kTextSecondary,
-              height: AppSizes.lineHeight,
-            ),
-          ),
+          DetailSynopsis(overview: movie.overview),
           if (movie.cast.isNotEmpty) ...[
             const SizedBox(height: AppSizes.spacingXl),
-            const Text(
-              'Pemeran',
-              style: TextStyle(
-                color: kTextPrimary,
-                fontSize: AppSizes.fontSizeSubtitle,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: AppSizes.spacingM),
-            SizedBox(
-              height: AppSizes.castListHeight,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: movie.cast.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.only(right: AppSizes.spacingM),
-                    child: CastCard(member: movie.cast[index]),
-                  );
-                },
-              ),
-            ),
+            DetailCastSection(cast: movie.cast),
           ],
           const SizedBox(height: AppSizes.spacingXxl),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () => _toggleWatchlist(movie),
-              icon: Icon(
-                _isInWatchlist ? Icons.bookmark : Icons.bookmark_border,
-              ),
-              label: Text(
-                _isInWatchlist
-                    ? 'Hapus dari Daftar Tonton'
-                    : 'Tambah ke Daftar Tonton',
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: _isInWatchlist ? kCard : kOrange,
-                foregroundColor: kTextPrimary,
-                side: _isInWatchlist ? const BorderSide(color: kOrange) : null,
-                padding: const EdgeInsets.symmetric(
-                  vertical: AppSizes.buttonPaddingVertical,
-                ),
-              ),
-            ),
+          WatchlistButton(
+            isInWatchlist: _isInWatchlist,
+            onPressed: () => _toggleWatchlist(movie),
           ),
         ],
       ),
