@@ -17,9 +17,11 @@ constants/app_colors.dart (kNavy, kCard, kOrange, kTextPrimary = putih, kTextSec
 kTextMuted = putih 54%, kTextFaint = putih 38%, kTransparent)
 constants/app_strings.dart (class AppStrings: static const String untuk semua teks UI, termasuk "TBA"
 dan "Belum dinilai" yang dipakai models/movie.dart; teks dengan nilai dinamis lewat method static
-ratingOutOfTen(rating), director(name), removedFromWatchlist(title))
+ratingOutOfTen(rating), director(name), removedFromWatchlist(title), loadFailedStatus(statusCode);
+pesan Exception di MovieService juga dari sini: loadFailedNoConnection dan loadFailedStatus)
 constants/app_assets.dart (class AppAssets: logo, tmdbLogo)
-constants/app_urls.dart (class AppUrls: posterBaseUrl = URL dasar poster TMDB w500, dipakai
+constants/app_urls.dart (class AppUrls: apiBaseUrl = URL dasar API TMDB, dipakai
+services/movie_service.dart; posterBaseUrl = URL dasar poster TMDB w500, dipakai
 models/movie.dart; profileBaseUrl = URL dasar foto pemeran w185, dipakai models/cast_member.dart)
 constants/app_sizes.dart (class AppSizes; juga static const int untuk maxLines: singleLineMaxLines,
 titleMaxLines, castTextMaxLines, overviewMaxLines; static const double: spacingXxs..spacingXxxl, radiusS..radiusXl,
@@ -58,7 +60,8 @@ widgets/ (satu widget per file, semuanya StatelessWidget kecuali RandomMovieShee
   judul dengan fontWeight bold (tidak dipindah ke titleTextStyle karena akan menghilangkan ukuran
   font bawaan judul).
 - Angka logika jadi konstanta privat di atas file: home_screen.dart (_searchDebounce,
-  _scrollToTopDuration, _loadMoreThreshold, _randomPageCount), detail_screen.dart (_snackBarDuration).
+  _scrollToTopDuration, _loadMoreThreshold, _randomPageCount), detail_screen.dart (_snackBarDuration),
+  movie_service.dart (_nowPlayingWindow = 30 hari, _minVoteCount = 50).
 - Detail: Column luar di _buildContent pakai crossAxisAlignment stretch agar tiap widget bagian
   mendapat lebar penuh (poster tetap di tengah).
 - MovieService punya 8 method: getPopularMovies({page = 1}), getTopRatedMovies({page = 1}),
@@ -156,7 +159,7 @@ widgets/ (satu widget per file, semuanya StatelessWidget kecuali RandomMovieShee
 - Selalu cek `if (!mounted) return;` setelah await sebelum setState atau context.
 
 ## Data
-- Film dari TMDB (http): base URL https://api.themoviedb.org/3, header Authorization: Bearer <token>.
+- Film dari TMDB (http): base URL https://api.themoviedb.org/3 (AppUrls.apiBaseUrl), header Authorization: Bearer <token>.
   Endpoint /movie/popular, /search/movie?query=..., /movie/{id}, /genre/movie/list,
   /discover/movie?with_genres=..., /movie/top_rated (Sedang Tayang dan Film Acak juga lewat /discover/movie, lihat di atas). Poster: https://image.tmdb.org/t/p/w500 (AppUrls.posterBaseUrl).
 - Daftar tonton disimpan di sqflite (package sqflite + path), file cineshelf.db, versi 1.

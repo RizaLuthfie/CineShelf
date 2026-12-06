@@ -3,12 +3,15 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config/api_config.dart';
+import '../constants/app_strings.dart';
+import '../constants/app_urls.dart';
 import '../models/genre.dart';
 import '../models/movie.dart';
 
-class MovieService {
-  static const String _baseUrl = 'https://api.themoviedb.org/3';
+const Duration _nowPlayingWindow = Duration(days: 30);
+const int _minVoteCount = 50;
 
+class MovieService {
   final http.Client _client;
   List<Genre>? _genres;
 
@@ -24,16 +27,16 @@ class MovieService {
     Map<String, String>? query,
     String language = 'en-US',
   ]) async {
-    final uri = Uri.parse('$_baseUrl$path')
+    final uri = Uri.parse('${AppUrls.apiBaseUrl}$path')
         .replace(queryParameters: {...?query, 'language': language});
     final http.Response response;
     try {
       response = await _client.get(uri, headers: _headers);
     } catch (e) {
-      throw Exception('Gagal memuat data: tidak ada koneksi');
+      throw Exception(AppStrings.loadFailedNoConnection);
     }
     if (response.statusCode != 200) {
-      throw Exception('Gagal memuat data: status ${response.statusCode}');
+      throw Exception(AppStrings.loadFailedStatus(response.statusCode));
     }
     return jsonDecode(response.body);
   }
@@ -55,7 +58,7 @@ class MovieService {
 
   Future<List<Movie>> getNowPlayingMovies({int page = 1}) async {
     final today = DateTime.now();
-    final start = today.subtract(const Duration(days: 30));
+    final start = today.subtract(_nowPlayingWindow);
     final data = await _get('/discover/movie', {
       'region': 'ID',
       'with_release_type': '2|3',
@@ -73,7 +76,7 @@ class MovieService {
       'sort_by': 'popularity.desc',
       'release_date.lte': _formatDate(DateTime.now()),
       'include_adult': 'false',
-      'vote_count.gte': '50',
+      'vote_count.gte': '$_minVoteCount',
       'page': '$page',
     });
     return _parseList(data);

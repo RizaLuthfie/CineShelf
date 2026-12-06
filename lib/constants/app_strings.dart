@@ -6,6 +6,8 @@ class AppStrings {
 
   static const String retry = 'Coba lagi';
   static const String loadFailed = 'Gagal memuat data';
+  static const String loadFailedNoConnection =
+      'Gagal memuat data: tidak ada koneksi';
   static const String loadMoreFailed = 'Gagal memuat film berikutnya';
   static const String moviesEmpty = 'Film tidak ditemukan';
 
@@ -54,6 +56,9 @@ class AppStrings {
       'Sebagian film dapat memuat materi untuk dewasa.';
 
   static String ratingOutOfTen(String rating) => '$rating / 10';
+
+  static String loadFailedStatus(int statusCode) =>
+      'Gagal memuat data: status $statusCode';
 
   static String director(String name) => 'Sutradara: $name';
 

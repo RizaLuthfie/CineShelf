@@ -1,82 +1,82 @@
 <mxfile host="app.diagrams.net">
-  <diagram name="Use Case CineShelf" id="WDrSEJ_Ez1b_I-d5yKH8">
-    <mxGraphModel dx="1441" dy="657" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+  <diagram name="Use Case CineShelf" id="uc">
+    <mxGraphModel dx="2030" dy="925" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="950" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=16;fillColor=none;" value="CineShelf" vertex="1">
-          <mxGeometry height="830" width="760" x="220" y="20" as="geometry" />
+        <mxCell id="sys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=16;fillColor=none;" value="CineShelf" vertex="1">
+          <mxGeometry height="880" width="780" x="220" y="10" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Pengguna" vertex="1">
-          <mxGeometry height="80" width="40" x="70" y="400" as="geometry" />
+        <mxCell id="actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Pengguna" vertex="1">
+          <mxGeometry height="80" width="40" x="80" y="410" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Melihat daftar film" vertex="1">
-          <mxGeometry height="60" width="210" x="280" y="110" as="geometry" />
+        <mxCell id="uc1" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Melihat Daftar Film" vertex="1">
+          <mxGeometry height="64" width="240" x="290" y="110" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Mencari film" vertex="1">
-          <mxGeometry height="60" width="210" x="280" y="250" as="geometry" />
+        <mxCell id="uc2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Mencari Film" vertex="1">
+          <mxGeometry height="64" width="240" x="290" y="250" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Melihat film acak" vertex="1">
-          <mxGeometry height="60" width="210" x="280" y="350" as="geometry" />
+        <mxCell id="uc3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Melihat Film Acak" vertex="1">
+          <mxGeometry height="64" width="240" x="290" y="350" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Melihat detail film" vertex="1">
-          <mxGeometry height="60" width="210" x="280" y="460" as="geometry" />
+        <mxCell id="uc4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Melihat Detail Film" vertex="1">
+          <mxGeometry height="64" width="240" x="290" y="470" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Melihat Daftar Tonton" vertex="1">
-          <mxGeometry height="60" width="210" x="280" y="600" as="geometry" />
+        <mxCell id="uc5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Melihat Daftar Tonton" vertex="1">
+          <mxGeometry height="64" width="240" x="290" y="630" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Melihat halaman Tentang" vertex="1">
-          <mxGeometry height="60" width="210" x="280" y="760" as="geometry" />
+        <mxCell id="uc6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Melihat Halaman Tentang Aplikasi" vertex="1">
+          <mxGeometry height="64" width="240" x="290" y="790" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Memilih kategori" vertex="1">
-          <mxGeometry height="60" width="230" x="700" y="60" as="geometry" />
+        <mxCell id="ex1" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Memilih Kategori" vertex="1">
+          <mxGeometry height="64" width="260" x="700" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Memfilter genre" vertex="1">
-          <mxGeometry height="60" width="230" x="700" y="160" as="geometry" />
+        <mxCell id="ex2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Memfilter Film Berdasarkan Genre" vertex="1">
+          <mxGeometry height="64" width="260" x="700" y="170" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-11" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Menambah ke Daftar Tonton" vertex="1">
-          <mxGeometry height="60" width="230" x="700" y="460" as="geometry" />
+        <mxCell id="ex3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Menambah ke Daftar Tonton" vertex="1">
+          <mxGeometry height="64" width="260" x="700" y="410" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Menghapus dari Daftar Tonton" vertex="1">
-          <mxGeometry height="60" width="230" x="700" y="560" as="geometry" />
+        <mxCell id="ex4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Menghapus dari Daftar Tonton" vertex="1">
+          <mxGeometry height="64" width="260" x="700" y="565" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-13" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Menandai sudah ditonton" vertex="1">
-          <mxGeometry height="60" width="230" x="700" y="680" as="geometry" />
+        <mxCell id="ex5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Menandai Film Sudah Ditonton" vertex="1">
+          <mxGeometry height="64" width="260" x="700" y="730" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-14" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-2" style="endArrow=none;html=1;" target="avFtF5NySO-d7iW8FK6Q-3">
+        <mxCell id="a1" edge="1" parent="1" source="actor" style="endArrow=none;html=1;" target="uc1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-15" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-2" style="endArrow=none;html=1;" target="avFtF5NySO-d7iW8FK6Q-4">
+        <mxCell id="a2" edge="1" parent="1" source="actor" style="endArrow=none;html=1;" target="uc2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-16" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-2" style="endArrow=none;html=1;" target="avFtF5NySO-d7iW8FK6Q-5">
+        <mxCell id="a3" edge="1" parent="1" source="actor" style="endArrow=none;html=1;" target="uc3">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-17" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-2" style="endArrow=none;html=1;" target="avFtF5NySO-d7iW8FK6Q-6">
+        <mxCell id="a4" edge="1" parent="1" source="actor" style="endArrow=none;html=1;" target="uc4">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-18" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-2" style="endArrow=none;html=1;" target="avFtF5NySO-d7iW8FK6Q-7">
+        <mxCell id="a5" edge="1" parent="1" source="actor" style="endArrow=none;html=1;" target="uc5">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-19" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-2" style="endArrow=none;html=1;" target="avFtF5NySO-d7iW8FK6Q-8">
+        <mxCell id="a6" edge="1" parent="1" source="actor" style="endArrow=none;html=1;" target="uc6">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-20" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-9" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;" target="avFtF5NySO-d7iW8FK6Q-3" value="«extend»">
+        <mxCell id="e1" edge="1" parent="1" source="ex1" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;labelBackgroundColor=#ffffff;" target="uc1" value="«extend»">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-21" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-10" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;" target="avFtF5NySO-d7iW8FK6Q-3" value="«extend»">
+        <mxCell id="e2" edge="1" parent="1" source="ex2" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;labelBackgroundColor=#ffffff;" target="uc1" value="«extend»">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-22" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-11" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;" target="avFtF5NySO-d7iW8FK6Q-6" value="«extend»">
+        <mxCell id="e3" edge="1" parent="1" source="ex3" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;labelBackgroundColor=#ffffff;" target="uc4" value="«extend»">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-23" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-12" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;" target="avFtF5NySO-d7iW8FK6Q-6" value="«extend»">
+        <mxCell id="e4" edge="1" parent="1" source="ex4" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;labelBackgroundColor=#ffffff;" target="uc4" value="«extend»">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-24" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-12" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;" target="avFtF5NySO-d7iW8FK6Q-7" value="«extend»">
+        <mxCell id="e5" edge="1" parent="1" source="ex4" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;labelBackgroundColor=#ffffff;" target="uc5" value="«extend»">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="avFtF5NySO-d7iW8FK6Q-25" edge="1" parent="1" source="avFtF5NySO-d7iW8FK6Q-13" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;" target="avFtF5NySO-d7iW8FK6Q-7" value="«extend»">
+        <mxCell id="e6" edge="1" parent="1" source="ex5" style="endArrow=open;dashed=1;html=1;endSize=10;fontSize=11;labelBackgroundColor=#ffffff;" target="uc5" value="«extend»">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
