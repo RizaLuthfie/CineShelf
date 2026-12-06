@@ -4,12 +4,18 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
 import '../models/genre.dart';
 import '../models/movie.dart';
 import '../routes/app_routes.dart';
 import '../services/movie_service.dart';
 import '../widgets/movie_card.dart';
 import '../widgets/random_movie_sheet.dart';
+
+const Duration _searchDebounce = Duration(milliseconds: 500);
+const Duration _scrollToTopDuration = Duration(milliseconds: 300);
+const double _loadMoreThreshold = 200;
+const int _randomPageCount = 10;
 
 enum MovieCategory { popular, topRated, nowPlaying, genre }
 
@@ -74,7 +80,7 @@ class HomeScreenState extends State<HomeScreen> {
     }
 
     setState(() {});
-    _debounce = Timer(const Duration(milliseconds: 500), () {
+    _debounce = Timer(_searchDebounce, () {
       if (!mounted) return;
       _changeQuery(query);
     });
@@ -113,7 +119,7 @@ class HomeScreenState extends State<HomeScreen> {
     if (_scrollController.hasClients) {
       _scrollController.animateTo(
         0,
-        duration: const Duration(milliseconds: 300),
+        duration: _scrollToTopDuration,
         curve: Curves.easeOut,
       );
     }
@@ -140,7 +146,7 @@ class HomeScreenState extends State<HomeScreen> {
 
   void _onScroll() {
     final position = _scrollController.position;
-    if (position.pixels >= position.maxScrollExtent - 200) {
+    if (position.pixels >= position.maxScrollExtent - _loadMoreThreshold) {
       _loadMore();
     }
   }
@@ -234,7 +240,7 @@ class HomeScreenState extends State<HomeScreen> {
   }
 
   Future<Movie?> _loadRandomMovie() async {
-    final page = _random.nextInt(10) + 1;
+    final page = _random.nextInt(_randomPageCount) + 1;
     final movies = await _movieService.getReleasedMovies(page: page);
     if (movies.isEmpty) return null;
     final newMovies = movies
@@ -258,11 +264,16 @@ class HomeScreenState extends State<HomeScreen> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+          padding: const EdgeInsets.fromLTRB(
+            AppSizes.spacingXl,
+            AppSizes.spacingM,
+            AppSizes.spacingM,
+            AppSizes.spacingM,
+          ),
           child: Row(
             children: [
               Expanded(child: _buildSearchField()),
-              const SizedBox(width: 4),
+              const SizedBox(width: AppSizes.spacingXs),
               _buildRandomButton(),
             ],
           ),
@@ -278,21 +289,21 @@ class HomeScreenState extends State<HomeScreen> {
   Widget _buildSearchField() {
     return TextField(
       controller: _searchController,
-      style: const TextStyle(color: Colors.white),
+      style: const TextStyle(color: kTextPrimary),
       decoration: InputDecoration(
         hintText: 'Cari film...',
-        hintStyle: const TextStyle(color: Colors.white54),
+        hintStyle: const TextStyle(color: kTextMuted),
         prefixIcon: const Icon(Icons.search, color: kOrange),
         suffixIcon: _searchController.text.isEmpty
             ? null
             : IconButton(
-                icon: const Icon(Icons.close, color: Colors.white54),
+                icon: const Icon(Icons.close, color: kTextMuted),
                 onPressed: _searchController.clear,
               ),
         filled: true,
         fillColor: kCard,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppSizes.radiusM),
           borderSide: BorderSide.none,
         ),
       ),
@@ -308,20 +319,23 @@ class HomeScreenState extends State<HomeScreen> {
         excludeFromSemantics: true,
         child: InkWell(
           onTap: _openRandomMovie,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppSizes.radiusM),
           child: const ExcludeSemantics(
             child: SizedBox(
-              width: 48,
-              height: 48,
+              width: AppSizes.randomButtonSize,
+              height: AppSizes.randomButtonSize,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.casino_outlined, color: kOrange),
-                  SizedBox(height: 2),
+                  SizedBox(height: AppSizes.spacingXxs),
                   Text(
                     'Acak',
                     maxLines: 1,
-                    style: TextStyle(color: Colors.white70, fontSize: 11),
+                    style: TextStyle(
+                      color: kTextSecondary,
+                      fontSize: AppSizes.fontSizeCaption,
+                    ),
                   ),
                 ],
               ),
@@ -339,13 +353,18 @@ class HomeScreenState extends State<HomeScreen> {
 
   Widget _buildCategoryChips() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 2),
+      padding: const EdgeInsets.fromLTRB(
+        AppSizes.spacingXl,
+        AppSizes.spacingXs,
+        AppSizes.spacingXl,
+        AppSizes.spacingXxs,
+      ),
       child: Row(
         children: [
           _buildCategoryChip('Populer', MovieCategory.popular),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSizes.spacingM),
           _buildCategoryChip('Rating Tertinggi', MovieCategory.topRated),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSizes.spacingM),
           _buildCategoryChip('Sedang Tayang', MovieCategory.nowPlaying),
         ],
       ),
@@ -365,26 +384,40 @@ class HomeScreenState extends State<HomeScreen> {
         selectedColor: kOrange,
         backgroundColor: kCard,
         side: BorderSide.none,
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.spacingXs,
+          vertical: AppSizes.spacingS,
+        ),
         labelPadding: EdgeInsets.zero,
-        labelStyle: const TextStyle(color: Colors.white, fontSize: 13),
+        labelStyle: const TextStyle(
+          color: kTextPrimary,
+          fontSize: AppSizes.fontSizeChip,
+        ),
       ),
     );
   }
 
   Widget _buildNowPlayingNote() {
     return const Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 4),
+      padding: EdgeInsets.fromLTRB(
+        AppSizes.spacingXl,
+        0,
+        AppSizes.spacingXl,
+        AppSizes.spacingXs,
+      ),
       child: Row(
         children: [
-          Icon(Icons.info_outline, size: 14, color: Colors.white38),
-          SizedBox(width: 6),
+          Icon(Icons.info_outline, size: AppSizes.iconXs, color: kTextFaint),
+          SizedBox(width: AppSizes.spacingS),
           Expanded(
             child: Text(
               'Data TMDB (Indonesia), bisa beda dengan jadwal bioskop',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: Colors.white38, fontSize: 11),
+              style: TextStyle(
+                color: kTextFaint,
+                fontSize: AppSizes.fontSizeCaption,
+              ),
             ),
           ),
         ],
@@ -395,10 +428,10 @@ class HomeScreenState extends State<HomeScreen> {
   Widget _buildGenreChips() {
     final category = _shownCategory;
     return SizedBox(
-      height: 48,
+      height: AppSizes.genreRowHeight,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: AppSizes.spacingXl),
         itemCount: _genres.length,
         itemBuilder: (context, index) {
           final genre = _genres[index];
@@ -420,7 +453,7 @@ class HomeScreenState extends State<HomeScreen> {
     bool selected,
   ) {
     return Padding(
-      padding: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsets.only(right: AppSizes.spacingM),
       child: Center(
         child: ChoiceChip(
           label: Text(label),
@@ -430,7 +463,7 @@ class HomeScreenState extends State<HomeScreen> {
           selectedColor: kOrange,
           backgroundColor: kCard,
           side: BorderSide.none,
-          labelStyle: const TextStyle(color: Colors.white),
+          labelStyle: const TextStyle(color: kTextPrimary),
         ),
       ),
     );
@@ -447,24 +480,26 @@ class HomeScreenState extends State<HomeScreen> {
       return const Center(
         child: Text(
           'Film tidak ditemukan',
-          style: TextStyle(color: Colors.white54),
+          style: TextStyle(color: kTextMuted),
         ),
       );
     }
     return ListView.builder(
       controller: _scrollController,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.spacingXl),
       itemCount: _isLoadingMore ? _movies.length + 1 : _movies.length,
       itemBuilder: (context, index) {
         if (index == _movies.length) {
           return const Padding(
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(AppSizes.spacingXl),
             child: Center(
               child: SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(strokeWidth: 2),
+                width: AppSizes.loaderSize,
+                height: AppSizes.loaderSize,
+                child: CircularProgressIndicator(
+                  strokeWidth: AppSizes.loaderStrokeWidth,
+                ),
               ),
             ),
           );
@@ -486,13 +521,14 @@ class HomeScreenState extends State<HomeScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.error_outline, color: kOrange, size: 48),
-          const SizedBox(height: 8),
-          const Text(
-            'Gagal memuat data',
-            style: TextStyle(color: Colors.white54),
+          const Icon(
+            Icons.error_outline,
+            color: kOrange,
+            size: AppSizes.iconXl,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.spacingM),
+          const Text('Gagal memuat data', style: TextStyle(color: kTextMuted)),
+          const SizedBox(height: AppSizes.spacingL),
           ElevatedButton(onPressed: _retry, child: const Text('Coba lagi')),
         ],
       ),

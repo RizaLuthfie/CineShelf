@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
 import '../models/cast_member.dart';
 
 class CastCard extends StatelessWidget {
@@ -11,7 +12,7 @@ class CastCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 90,
+      width: AppSizes.castCardWidth,
       child: Column(
         children: [
           ClipOval(
@@ -19,28 +20,34 @@ class CastCard extends StatelessWidget {
                 ? _placeholder()
                 : Image.network(
                     member.profileUrl,
-                    width: 70,
-                    height: 70,
+                    width: AppSizes.castAvatarSize,
+                    height: AppSizes.castAvatarSize,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
                       return _placeholder();
                     },
                   ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSizes.spacingS),
           Text(
             member.name,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 12),
+            style: const TextStyle(
+              color: kTextPrimary,
+              fontSize: AppSizes.fontSizeSmall,
+            ),
           ),
           Text(
             member.character,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white54, fontSize: 11),
+            style: const TextStyle(
+              color: kTextMuted,
+              fontSize: AppSizes.fontSizeCaption,
+            ),
           ),
         ],
       ),
@@ -49,10 +56,10 @@ class CastCard extends StatelessWidget {
 
   Widget _placeholder() {
     return Container(
-      width: 70,
-      height: 70,
+      width: AppSizes.castAvatarSize,
+      height: AppSizes.castAvatarSize,
       color: kCard,
-      child: const Icon(Icons.person, color: Colors.white54, size: 36),
+      child: const Icon(Icons.person, color: kTextMuted, size: AppSizes.iconL),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'constants/app_colors.dart';
 import 'routes/app_routes.dart';
 import 'screens/about_screen.dart';
@@ -21,6 +22,13 @@ class CineShelfApp extends StatelessWidget {
         brightness: Brightness.dark,
         scaffoldBackgroundColor: kNavy,
         colorScheme: const ColorScheme.dark(primary: kOrange),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: kNavy,
+          foregroundColor: kTextPrimary,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          surfaceTintColor: kTransparent,
+        ),
       ),
       initialRoute: AppRoutes.home,
       routes: {

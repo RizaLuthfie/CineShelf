@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
 import '../models/movie.dart';
 import '../services/movie_service.dart';
 import '../services/watchlist_service.dart';
 import '../widgets/cast_card.dart';
 import '../widgets/poster_image.dart';
+
+const Duration _snackBarDuration = Duration(seconds: 1);
 
 class DetailScreen extends StatefulWidget {
   final int movieId;
@@ -81,7 +84,7 @@ class _DetailScreenState extends State<DetailScreen> {
                 ? 'Ditambahkan ke daftar tonton'
                 : 'Dihapus dari daftar tonton',
           ),
-          duration: const Duration(seconds: 1),
+          duration: _snackBarDuration,
         ),
       );
     } catch (e) {
@@ -107,13 +110,9 @@ class _DetailScreenState extends State<DetailScreen> {
     return Scaffold(
       backgroundColor: kNavy,
       appBar: AppBar(
-        backgroundColor: kNavy,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.transparent,
         title: const Text(
           'Detail Film',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
       body: FutureBuilder<Movie>(
@@ -132,10 +131,11 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   Widget _buildContent(Movie movie) {
-    final double posterWidth = MediaQuery.of(context).size.width * 0.5;
+    final double posterWidth =
+        MediaQuery.of(context).size.width * AppSizes.detailPosterWidthRatio;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSizes.spacingXl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -143,103 +143,106 @@ class _DetailScreenState extends State<DetailScreen> {
             child: PosterImage(
               url: movie.posterUrl,
               width: posterWidth,
-              height: posterWidth * 1.5,
+              height: posterWidth * AppSizes.posterHeightRatio,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.spacingXl),
           Text(
             movie.title,
             style: const TextStyle(
-              color: Colors.white,
-              fontSize: 22,
+              color: kTextPrimary,
+              fontSize: AppSizes.fontSizeHeadline,
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 4),
-          Text(movie.yearLabel, style: const TextStyle(color: Colors.white54)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.spacingXs),
+          Text(movie.yearLabel, style: const TextStyle(color: kTextMuted)),
+          const SizedBox(height: AppSizes.spacingM),
           Row(
             children: [
               Icon(
                 movie.hasRating ? Icons.star : Icons.star_border,
-                color: movie.hasRating ? kOrange : Colors.white38,
-                size: 20,
+                color: movie.hasRating ? kOrange : kTextFaint,
+                size: AppSizes.iconM,
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: AppSizes.spacingXs),
               Text(
                 movie.hasRating
                     ? '${movie.ratingLabel} / 10'
                     : movie.ratingLabel,
                 style: TextStyle(
-                  color: movie.hasRating ? Colors.white : Colors.white54,
+                  color: movie.hasRating ? kTextPrimary : kTextMuted,
                 ),
               ),
             ],
           ),
           if (movie.director.isNotEmpty) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSizes.spacingM),
             Text(
               'Sutradara: ${movie.director}',
-              style: const TextStyle(color: Colors.white70),
+              style: const TextStyle(color: kTextSecondary),
             ),
           ],
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.spacingL),
           Wrap(
-            spacing: 8,
-            runSpacing: 4,
+            spacing: AppSizes.spacingM,
+            runSpacing: AppSizes.spacingXs,
             children: movie.genres
                 .map(
                   (genre) => Chip(
                     label: Text(genre),
                     backgroundColor: kCard,
                     side: const BorderSide(color: kOrange),
-                    labelStyle: const TextStyle(color: Colors.white),
+                    labelStyle: const TextStyle(color: kTextPrimary),
                   ),
                 )
                 .toList(),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.spacingXl),
           const Text(
             'Sinopsis',
             style: TextStyle(
-              color: Colors.white,
-              fontSize: 16,
+              color: kTextPrimary,
+              fontSize: AppSizes.fontSizeSubtitle,
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSizes.spacingS),
           Text(
             movie.overview.trim().isEmpty
                 ? 'Sinopsis belum tersedia.'
                 : movie.overview,
-            style: const TextStyle(color: Colors.white70, height: 1.5),
+            style: const TextStyle(
+              color: kTextSecondary,
+              height: AppSizes.lineHeight,
+            ),
           ),
           if (movie.cast.isNotEmpty) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSizes.spacingXl),
             const Text(
               'Pemeran',
               style: TextStyle(
-                color: Colors.white,
-                fontSize: 16,
+                color: kTextPrimary,
+                fontSize: AppSizes.fontSizeSubtitle,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSizes.spacingM),
             SizedBox(
-              height: 175,
+              height: AppSizes.castListHeight,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: movie.cast.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsets.only(right: AppSizes.spacingM),
                     child: CastCard(member: movie.cast[index]),
                   );
                 },
               ),
             ),
           ],
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSizes.spacingXxl),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
@@ -254,9 +257,11 @@ class _DetailScreenState extends State<DetailScreen> {
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _isInWatchlist ? kCard : kOrange,
-                foregroundColor: Colors.white,
+                foregroundColor: kTextPrimary,
                 side: _isInWatchlist ? const BorderSide(color: kOrange) : null,
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  vertical: AppSizes.buttonPaddingVertical,
+                ),
               ),
             ),
           ),
@@ -270,13 +275,17 @@ class _DetailScreenState extends State<DetailScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.error_outline, color: kOrange, size: 48),
-          const SizedBox(height: 8),
+          const Icon(
+            Icons.error_outline,
+            color: kOrange,
+            size: AppSizes.iconXl,
+          ),
+          const SizedBox(height: AppSizes.spacingM),
           const Text(
             'Gagal memuat detail film',
-            style: TextStyle(color: Colors.white54),
+            style: TextStyle(color: kTextMuted),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.spacingL),
           ElevatedButton(onPressed: _retry, child: const Text('Coba lagi')),
         ],
       ),

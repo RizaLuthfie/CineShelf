@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
 import '../models/movie.dart';
 import '../routes/app_routes.dart';
 import '../services/watchlist_service.dart';
@@ -135,13 +136,17 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, color: kOrange, size: 48),
-            const SizedBox(height: 8),
+            const Icon(
+              Icons.error_outline,
+              color: kOrange,
+              size: AppSizes.iconXl,
+            ),
+            const SizedBox(height: AppSizes.spacingM),
             const Text(
               'Gagal memuat daftar tonton',
-              style: TextStyle(color: Colors.white54),
+              style: TextStyle(color: kTextMuted),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.spacingL),
             ElevatedButton(onPressed: _retry, child: const Text('Coba lagi')),
           ],
         ),
@@ -152,24 +157,24 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.bookmark_border, color: kOrange, size: 64),
-            SizedBox(height: 12),
+            Icon(Icons.bookmark_border, color: kOrange, size: AppSizes.iconXxl),
+            SizedBox(height: AppSizes.spacingL),
             Text(
               'Daftar tontonmu masih kosong',
-              style: TextStyle(color: Colors.white54),
+              style: TextStyle(color: kTextMuted),
             ),
           ],
         ),
       );
     }
     return ListView.builder(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.spacingXl),
       itemCount: _movies.length,
       itemBuilder: (context, index) {
         final movie = _movies[index];
         return Opacity(
           key: ValueKey(movie.id),
-          opacity: movie.watched ? 0.6 : 1,
+          opacity: movie.watched ? AppSizes.watchedOpacity : 1,
           child: MovieCard(
             movie: movie,
             onTap: () => _openDetail(movie),
@@ -190,12 +195,12 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
             IconButton(
               icon: Icon(
                 movie.watched ? Icons.check_circle : Icons.check_circle_outline,
-                color: movie.watched ? kOrange : Colors.white54,
+                color: movie.watched ? kOrange : kTextMuted,
               ),
               onPressed: () => _toggleWatched(movie),
             ),
             IconButton(
-              icon: const Icon(Icons.delete_outline, color: Colors.white54),
+              icon: const Icon(Icons.delete_outline, color: kTextMuted),
               onPressed: () => _removeFromWatchlist(movie),
             ),
           ],
@@ -203,7 +208,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
         if (movie.watched)
           const Text(
             'Sudah ditonton',
-            style: TextStyle(color: kOrange, fontSize: 12),
+            style: TextStyle(color: kOrange, fontSize: AppSizes.fontSizeSmall),
           ),
       ],
     );

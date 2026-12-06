@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
 import '../models/movie.dart';
 import 'poster_image.dart';
 
@@ -13,7 +14,9 @@ Future<int?> showRandomMovieSheet(
     isScrollControlled: true,
     backgroundColor: kCard,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(AppSizes.radiusL),
+      ),
     ),
     builder: (context) => RandomMovieSheet(loadMovie: loadMovie),
   );
@@ -73,12 +76,12 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSizes.spacingXl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(height: 230, child: _buildBody()),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSizes.sheetBodyHeight, child: _buildBody()),
+            const SizedBox(height: AppSizes.spacingXl),
             Row(
               children: [
                 Expanded(
@@ -87,7 +90,7 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
                     child: const Text('Acak Lagi'),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSizes.spacingL),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: _isLoading || _movie == null
@@ -113,10 +116,14 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, color: kOrange, size: 48),
-            const SizedBox(height: 8),
-            Text(_error, style: const TextStyle(color: Colors.white54)),
-            const SizedBox(height: 12),
+            const Icon(
+              Icons.error_outline,
+              color: kOrange,
+              size: AppSizes.iconXl,
+            ),
+            const SizedBox(height: AppSizes.spacingM),
+            Text(_error, style: const TextStyle(color: kTextMuted)),
+            const SizedBox(height: AppSizes.spacingL),
             ElevatedButton(onPressed: _load, child: const Text('Coba lagi')),
           ],
         ),
@@ -126,8 +133,12 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PosterImage(url: movie.posterUrl, width: 120, height: 180),
-        const SizedBox(width: 16),
+        PosterImage(
+          url: movie.posterUrl,
+          width: AppSizes.sheetPosterWidth,
+          height: AppSizes.sheetPosterHeight,
+        ),
+        const SizedBox(width: AppSizes.spacingXl),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,45 +148,42 @@ class _RandomMovieSheetState extends State<RandomMovieSheet> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
+                  color: kTextPrimary,
+                  fontSize: AppSizes.fontSizeTitle,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 4),
-              Text(
-                movie.yearLabel,
-                style: const TextStyle(color: Colors.white54),
-              ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.spacingXs),
+              Text(movie.yearLabel, style: const TextStyle(color: kTextMuted)),
+              const SizedBox(height: AppSizes.spacingM),
               Row(
                 children: [
                   Icon(
                     movie.hasRating ? Icons.star : Icons.star_border,
-                    color: movie.hasRating ? kOrange : Colors.white38,
-                    size: 18,
+                    color: movie.hasRating ? kOrange : kTextFaint,
+                    size: AppSizes.iconS,
                   ),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: AppSizes.spacingXs),
                   Flexible(
                     child: Text(
                       movie.ratingLabel,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: movie.hasRating ? Colors.white : Colors.white54,
+                        color: movie.hasRating ? kTextPrimary : kTextMuted,
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.spacingL),
               Text(
                 movie.overview.trim().isEmpty
                     ? 'Sinopsis belum tersedia.'
                     : movie.overview,
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white70),
+                style: const TextStyle(color: kTextSecondary),
               ),
             ],
           ),

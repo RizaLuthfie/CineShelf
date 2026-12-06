@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
 import '../models/movie.dart';
 import 'poster_image.dart';
 
@@ -18,26 +19,29 @@ class MovieCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double posterWidth = MediaQuery.of(context).size.width * 0.25;
+    final double posterWidth =
+        MediaQuery.of(context).size.width * AppSizes.cardPosterWidthRatio;
 
     return Card(
       color: kCard,
-      margin: const EdgeInsets.symmetric(vertical: 6),
+      margin: const EdgeInsets.symmetric(vertical: AppSizes.spacingS),
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSizes.radiusM),
+      ),
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(AppSizes.spacingL),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               PosterImage(
                 url: movie.posterUrl,
                 width: posterWidth,
-                height: posterWidth * 1.5,
+                height: posterWidth * AppSizes.posterHeightRatio,
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSizes.spacingL),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,25 +51,25 @@ class MovieCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
+                        color: kTextPrimary,
+                        fontSize: AppSizes.fontSizeSubtitle,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: AppSizes.spacingXs),
                     Text(
                       movie.yearLabel,
-                      style: const TextStyle(color: Colors.white54),
+                      style: const TextStyle(color: kTextMuted),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSizes.spacingM),
                     Row(
                       children: [
                         Icon(
                           movie.hasRating ? Icons.star : Icons.star_border,
-                          color: movie.hasRating ? kOrange : Colors.white38,
-                          size: 18,
+                          color: movie.hasRating ? kOrange : kTextFaint,
+                          size: AppSizes.iconS,
                         ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: AppSizes.spacingXs),
                         Flexible(
                           child: Text(
                             movie.ratingLabel,
@@ -73,8 +77,8 @@ class MovieCard extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: movie.hasRating
-                                  ? Colors.white
-                                  : Colors.white54,
+                                  ? kTextPrimary
+                                  : kTextMuted,
                             ),
                           ),
                         ),

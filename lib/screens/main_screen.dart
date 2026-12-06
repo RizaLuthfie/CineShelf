@@ -21,17 +21,13 @@ class _MainScreenState extends State<MainScreen> {
     return Scaffold(
       backgroundColor: kNavy,
       appBar: AppBar(
-        backgroundColor: kNavy,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.transparent,
         title: const Text(
           'CineShelf',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.info_outline, color: Colors.white),
+            icon: const Icon(Icons.info_outline, color: kTextPrimary),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.about),
           ),
         ],
@@ -43,7 +39,7 @@ class _MainScreenState extends State<MainScreen> {
         backgroundColor: kCard,
         type: BottomNavigationBarType.fixed,
         selectedItemColor: kOrange,
-        unselectedItemColor: Colors.white54,
+        unselectedItemColor: kTextMuted,
         currentIndex: _selectedIndex,
         onTap: (index) {
           if (index == 0 && _selectedIndex == 0) {
