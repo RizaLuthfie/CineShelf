@@ -7,18 +7,22 @@ import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../models/genre.dart';
 import '../models/movie.dart';
+import '../models/movie_category.dart';
 import '../routes/app_routes.dart';
 import '../services/movie_service.dart';
+import '../widgets/category_chips.dart';
 import '../widgets/error_view.dart';
-import '../widgets/movie_card.dart';
+import '../widgets/genre_chips.dart';
+import '../widgets/movie_list.dart';
+import '../widgets/movie_search_field.dart';
+import '../widgets/now_playing_note.dart';
+import '../widgets/random_movie_button.dart';
 import '../widgets/random_movie_sheet.dart';
 
 const Duration _searchDebounce = Duration(milliseconds: 500);
 const Duration _scrollToTopDuration = Duration(milliseconds: 300);
 const double _loadMoreThreshold = 200;
 const int _randomPageCount = 10;
-
-enum MovieCategory { popular, topRated, nowPlaying, genre }
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -260,8 +264,20 @@ class HomeScreenState extends State<HomeScreen> {
     Navigator.pushNamed(context, AppRoutes.detail, arguments: movieId);
   }
 
+  void _openDetail(Movie movie) {
+    FocusScope.of(context).unfocus();
+    Navigator.pushNamed(context, AppRoutes.detail, arguments: movie.id);
+  }
+
+  MovieCategory? get _shownCategory {
+    if (_searchController.text.trim().isNotEmpty) return null;
+    return _category;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final shownCategory = _shownCategory;
+
     return Column(
       children: [
         Padding(
@@ -273,200 +289,27 @@ class HomeScreenState extends State<HomeScreen> {
           ),
           child: Row(
             children: [
-              Expanded(child: _buildSearchField()),
+              Expanded(child: MovieSearchField(controller: _searchController)),
               const SizedBox(width: AppSizes.spacingXs),
-              _buildRandomButton(),
+              RandomMovieButton(onTap: _openRandomMovie),
             ],
           ),
         ),
-        _buildCategoryChips(),
-        if (_shownCategory == MovieCategory.nowPlaying) _buildNowPlayingNote(),
-        if (_genres.isNotEmpty) _buildGenreChips(),
+        CategoryChips(
+          selected: shownCategory,
+          onSelected: (category) => _selectChip(category, null),
+        ),
+        if (shownCategory == MovieCategory.nowPlaying) const NowPlayingNote(),
+        if (_genres.isNotEmpty)
+          GenreChips(
+            genres: _genres,
+            selectedGenreId: shownCategory == MovieCategory.genre
+                ? _selectedGenreId
+                : null,
+            onSelected: (genreId) => _selectChip(MovieCategory.genre, genreId),
+          ),
         Expanded(child: _buildContent()),
       ],
-    );
-  }
-
-  Widget _buildSearchField() {
-    return TextField(
-      controller: _searchController,
-      style: const TextStyle(color: kTextPrimary),
-      decoration: InputDecoration(
-        hintText: 'Cari film...',
-        hintStyle: const TextStyle(color: kTextMuted),
-        prefixIcon: const Icon(Icons.search, color: kOrange),
-        suffixIcon: _searchController.text.isEmpty
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.close, color: kTextMuted),
-                onPressed: _searchController.clear,
-              ),
-        filled: true,
-        fillColor: kCard,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSizes.radiusM),
-          borderSide: BorderSide.none,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildRandomButton() {
-    return Semantics(
-      label: 'Film acak',
-      button: true,
-      child: Tooltip(
-        message: 'Film acak',
-        excludeFromSemantics: true,
-        child: InkWell(
-          onTap: _openRandomMovie,
-          borderRadius: BorderRadius.circular(AppSizes.radiusM),
-          child: const ExcludeSemantics(
-            child: SizedBox(
-              width: AppSizes.randomButtonSize,
-              height: AppSizes.randomButtonSize,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.casino_outlined, color: kOrange),
-                  SizedBox(height: AppSizes.spacingXxs),
-                  Text(
-                    'Acak',
-                    maxLines: 1,
-                    style: TextStyle(
-                      color: kTextSecondary,
-                      fontSize: AppSizes.fontSizeCaption,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  MovieCategory? get _shownCategory {
-    if (_searchController.text.trim().isNotEmpty) return null;
-    return _category;
-  }
-
-  Widget _buildCategoryChips() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSizes.spacingXl,
-        AppSizes.spacingXs,
-        AppSizes.spacingXl,
-        AppSizes.spacingXxs,
-      ),
-      child: Row(
-        children: [
-          _buildCategoryChip('Populer', MovieCategory.popular),
-          const SizedBox(width: AppSizes.spacingM),
-          _buildCategoryChip('Rating Tertinggi', MovieCategory.topRated),
-          const SizedBox(width: AppSizes.spacingM),
-          _buildCategoryChip('Sedang Tayang', MovieCategory.nowPlaying),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCategoryChip(String label, MovieCategory category) {
-    return Expanded(
-      child: ChoiceChip(
-        label: SizedBox(
-          width: double.infinity,
-          child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
-        ),
-        selected: _shownCategory == category,
-        onSelected: (_) => _selectChip(category, null),
-        showCheckmark: false,
-        selectedColor: kOrange,
-        backgroundColor: kCard,
-        side: BorderSide.none,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSizes.spacingXs,
-          vertical: AppSizes.spacingS,
-        ),
-        labelPadding: EdgeInsets.zero,
-        labelStyle: const TextStyle(
-          color: kTextPrimary,
-          fontSize: AppSizes.fontSizeChip,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNowPlayingNote() {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(
-        AppSizes.spacingXl,
-        0,
-        AppSizes.spacingXl,
-        AppSizes.spacingXs,
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.info_outline, size: AppSizes.iconXs, color: kTextFaint),
-          SizedBox(width: AppSizes.spacingS),
-          Expanded(
-            child: Text(
-              'Data TMDB (Indonesia), bisa beda dengan jadwal bioskop',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: kTextFaint,
-                fontSize: AppSizes.fontSizeCaption,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildGenreChips() {
-    final category = _shownCategory;
-    return SizedBox(
-      height: AppSizes.genreRowHeight,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: AppSizes.spacingXl),
-        itemCount: _genres.length,
-        itemBuilder: (context, index) {
-          final genre = _genres[index];
-          return _buildChip(
-            genre.name,
-            MovieCategory.genre,
-            genre.id,
-            category == MovieCategory.genre && _selectedGenreId == genre.id,
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildChip(
-    String label,
-    MovieCategory category,
-    int? genreId,
-    bool selected,
-  ) {
-    return Padding(
-      padding: const EdgeInsets.only(right: AppSizes.spacingM),
-      child: Center(
-        child: ChoiceChip(
-          label: Text(label),
-          selected: selected,
-          onSelected: (_) => _selectChip(category, genreId),
-          showCheckmark: false,
-          selectedColor: kOrange,
-          backgroundColor: kCard,
-          side: BorderSide.none,
-          labelStyle: const TextStyle(color: kTextPrimary),
-        ),
-      ),
     );
   }
 
@@ -475,7 +318,7 @@ class HomeScreenState extends State<HomeScreen> {
       return const Center(child: CircularProgressIndicator());
     }
     if (_hasError) {
-      return _buildError();
+      return ErrorView(message: 'Gagal memuat data', onRetry: _retry);
     }
     if (_movies.isEmpty) {
       return const Center(
@@ -485,39 +328,11 @@ class HomeScreenState extends State<HomeScreen> {
         ),
       );
     }
-    return ListView.builder(
+    return MovieList(
+      movies: _movies,
       controller: _scrollController,
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.symmetric(horizontal: AppSizes.spacingXl),
-      itemCount: _isLoadingMore ? _movies.length + 1 : _movies.length,
-      itemBuilder: (context, index) {
-        if (index == _movies.length) {
-          return const Padding(
-            padding: EdgeInsets.all(AppSizes.spacingXl),
-            child: Center(
-              child: SizedBox(
-                width: AppSizes.loaderSize,
-                height: AppSizes.loaderSize,
-                child: CircularProgressIndicator(
-                  strokeWidth: AppSizes.loaderStrokeWidth,
-                ),
-              ),
-            ),
-          );
-        }
-        final movie = _movies[index];
-        return MovieCard(
-          movie: movie,
-          onTap: () {
-            FocusScope.of(context).unfocus();
-            Navigator.pushNamed(context, AppRoutes.detail, arguments: movie.id);
-          },
-        );
-      },
+      isLoadingMore: _isLoadingMore,
+      onMovieTap: _openDetail,
     );
-  }
-
-  Widget _buildError() {
-    return ErrorView(message: 'Gagal memuat data', onRetry: _retry);
   }
 }
